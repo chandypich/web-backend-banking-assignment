@@ -1,23 +1,22 @@
 package chandy.spring.banking.service;
 
-import chandy.spring.banking.entity.Account;
-import chandy.spring.banking.repository.AccountRepository;
-import lombok.RequiredArgsConstructor;
+import chandy.spring.banking.dto.AccountRequest;
+import chandy.spring.banking.dto.AccountResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
-public class AccountService {
+//@RequiredArgsConstructor
+public interface AccountService {
+    AccountResponse saveAccount(AccountRequest request);
 
-    private final AccountRepository accountRepository;
+    List<AccountResponse> getAll();
 
-    public Account saveAccount(Account account) {
-        return accountRepository.save(account);
-    }
+    AccountResponse getAccountById(Integer id);
 
-    public List<Account> getAll() {
-        return accountRepository.findAll();
-    }
+    AccountResponse updatedAccount(Integer id, AccountRequest request);
+
+    void deletedAccount(Integer id);
+
 }

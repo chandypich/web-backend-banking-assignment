@@ -12,4 +12,9 @@ public class TestController {
     public String test() {
         return "Hello spring boot";
     }
+
+    @GetMapping("/test2")
+    public String test2() {
+        return "Hello spring boot test2";
+    }
 }

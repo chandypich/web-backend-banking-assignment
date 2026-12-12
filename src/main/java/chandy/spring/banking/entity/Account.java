@@ -1,20 +1,42 @@
 package chandy.spring.banking.entity;
-
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.math.BigDecimal;
-
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "accounts")
-@Data
 public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    Integer id;
+    String accountName;
+    BigDecimal balance;
 
-    private String accountName;
+    public Integer getId() {
+        return id;
+    }
 
-    private BigDecimal balance;
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getAccountName() {
+        return accountName;
+    }
+
+    public void setAccountName(String accountName) {
+        this.accountName = accountName;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
 }

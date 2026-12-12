@@ -1,26 +1,49 @@
 package chandy.spring.banking.controller;
 
-import chandy.spring.banking.entity.Account;
+import chandy.spring.banking.dto.AccountRequest;
+import chandy.spring.banking.dto.AccountResponse;
 import chandy.spring.banking.service.AccountService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/accounts")
-@RequiredArgsConstructor
 public class AccountController {
 
     private final AccountService accountService;
 
+    public AccountController(AccountService accountService) {
+        this.accountService = accountService;
+    }
+
     @PostMapping
-    public Account createAccount(@RequestBody Account account) {
-        return accountService.saveAccount(account);
+    public AccountResponse crateAccount(@RequestBody AccountRequest accountRequest) {
+        return accountService.saveAccount(accountRequest);
     }
 
     @GetMapping
-    public List<Account> getAll() {
+    public List<AccountResponse> getAll() {
         return accountService.getAll();
     }
+
+    @GetMapping("/{id}")
+    public AccountResponse findById(@PathVariable Integer id) {
+        return accountService.getAccountById(id);
+    }
+
+    @PutMapping("/{id}")
+    public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest account){
+        return accountService.updatedAccount(id, account);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletedAccount(@PathVariable Integer id){
+        accountService.deletedAccount(id);
+        return "Deleted success";
+    }
+
+
+
+
 }
