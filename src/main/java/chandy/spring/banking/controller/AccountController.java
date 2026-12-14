@@ -3,6 +3,8 @@ package chandy.spring.banking.controller;
 import chandy.spring.banking.dto.AccountRequest;
 import chandy.spring.banking.dto.AccountResponse;
 import chandy.spring.banking.service.AccountService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,10 +20,10 @@ public class AccountController {
     }
 
     @PostMapping
-    public AccountResponse crateAccount(@RequestBody AccountRequest accountRequest) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public AccountResponse createAccount(@Valid @RequestBody AccountRequest accountRequest) {
         return accountService.saveAccount(accountRequest);
     }
-
     @GetMapping
     public List<AccountResponse> getAll() {
         return accountService.getAll();
